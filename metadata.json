@@ -1,0 +1,8 @@
+{
+  "name": "Druva Resto",
+  "description": "Maharashtrian fine-casual dining in Koregaon Park, Pune. Slow-cooked wada recipes from Kasba Peth, stone-ground masalas, and unhurried hospitality.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

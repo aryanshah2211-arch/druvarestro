@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+/*
+ * Druva Resto — Design System Tokens
+ * Palette strictly limited to Kokum Wine, Deep Wine, Neem Green,
+ * Chalk White, Turmeric Gold, Kokum Pink, and Ink.
+ */
+@theme {
+  --color-kokum-wine: #3A0E1C;
+  --color-deep-wine: #511629;
+  --color-neem-green: #1D382C;
+  --color-chalk-white: #EFEAE0;
+  --color-turmeric-gold: #E8A838;
+  --color-kokum-pink: #C4405A;
+  --color-ink: #1C1416;
+
+  --font-display: "Gloock", Georgia, "Times New Roman", serif;
+  --font-sans: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --radius-card: 6px;
+}
+
+:root {
+  --kokum-wine: #3A0E1C;
+  --deep-wine: #511629;
+  --neem-green: #1D382C;
+  --chalk-white: #EFEAE0;
+  --turmeric-gold: #E8A838;
+  --kokum-pink: #C4405A;
+  --ink: #1C1416;
+
+  --section-py: clamp(4.5rem, 8vw, 8rem);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--kokum-wine);
+    color: var(--chalk-white);
+    scroll-padding-top: 5rem;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  /* Accessible focus ring for keyboard navigation across both dark and light sections */
+  :focus-visible {
+    outline: 2px solid var(--turmeric-gold);
+    outline-offset: 3px;
+  }
+
+  #menu :focus-visible {
+    outline-color: var(--kokum-wine);
+  }
+}
+
+/* Fluid editorial type scale */
+.type-hero {
+  font-family: var(--font-display);
+  font-size: clamp(3.15rem, 6.6vw, 6.25rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+}
+
+.type-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.125rem, 3.8vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.type-h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  line-height: 1.22;
+}
+
+.type-lede {
+  font-size: clamp(1.0625rem, 1.45vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.type-body {
+  font-size: clamp(0.975rem, 1.05vw, 1.0625rem);
+  line-height: 1.68;
+}
+
+.section-pad {
+  padding-top: var(--section-py);
+  padding-bottom: var(--section-py);
+}
+
+/* Animated link underline micro-interaction */
+.nav-underline {
+  position: relative;
+}
+
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background-color: var(--turmeric-gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms var(--ease-out-expo);
+}
+
+.nav-underline:hover::after,
+.nav-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Native date input styling on dark Deep Wine surface */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(90%) sepia(14%) saturate(380%) hue-rotate(340deg) brightness(102%) contrast(92%);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
